@@ -15,4 +15,10 @@ extension View {
             Spacer()
         }
     }
+    
+    func aligned(_ alignment: Alignment) -> some View {
+        frame(maxWidth: .infinity, alignment: alignment)
+    }
+    
+    
 }
