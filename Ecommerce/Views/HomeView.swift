@@ -57,7 +57,6 @@ struct HomeView: View {
                     }
                     .padding(.top)
                     
-                    
                     ScrollView(.horizontal) {
                         VStack(alignment: .leading, spacing: 5) {
                             Image("backpack")
@@ -69,7 +68,6 @@ struct HomeView: View {
                                                            bottomLeading: 0,
                                                            bottomTrailing: 0,
                                                            topTrailing: 15)))
-                            
                             Group {
                                 
                                 Text("Title")
