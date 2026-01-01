@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct FavoritesView: View {
-    @State var viewModel = FavoritesViewModel()
+    @Environment(FavoritesManager.self) var favoritesManager: FavoritesManager
     
     fileprivate func favoriteProductRow(product: Product) -> some View {
         HStack {
@@ -28,7 +28,7 @@ struct FavoritesView: View {
             }
             
             Button {
-                //MARK: - TODO
+                favoritesManager.products.removeAll { $0.id == product.id }
             } label: {
                 Image(systemName: "heart.fill")
                     .font(.system(size: 15))
@@ -38,12 +38,12 @@ struct FavoritesView: View {
     
     var body: some View {
         VStack {
-            List(viewModel.products) { product in
+            List(favoritesManager.products) { product in
                 favoriteProductRow(product: product)
             }
         }
         .overlay {
-            if viewModel.products.isEmpty {
+            if favoritesManager.products.isEmpty {
                 Text("Nothing to see here...")
             }
            
@@ -53,4 +53,5 @@ struct FavoritesView: View {
 
 #Preview {
     FavoritesView()
+        .environment(FavoritesManager())
 }

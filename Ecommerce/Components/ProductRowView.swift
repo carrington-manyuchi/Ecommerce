@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ProductRowView: View {
+    @Environment(FavoritesManager.self) var favoritesManager: FavoritesManager
     let product: Product
     
     var body: some View {
@@ -52,8 +53,13 @@ struct ProductRowView: View {
         .overlay(alignment: .topTrailing, content: {
             Button {
                 //MARK: - Favorites - likes
+                if favoritesManager.products.contains(product) {
+                    favoritesManager.products.removeAll { $0.id == product.id }
+                } else {
+                    favoritesManager.products.append(product)
+                }
             } label: {
-                Image(systemName: "heart")
+                Image(systemName: favoritesManager.products.contains(product) ? "heart.fill" : "heart")
                     .foregroundStyle(.black)
             }
             .padding(8)
@@ -70,5 +76,6 @@ struct ProductRowView: View {
 #Preview {
     NavigationStack {
         ProductRowView(product: ProductsClient.fetchProducts().first!)
+            .environment(FavoritesManager())
     }
 }
