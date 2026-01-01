@@ -16,4 +16,11 @@ extension Image {
             .frame(width: UIScreen.main.bounds.width, height: 250)
             .clipped()
     }
+    
+    func squareImageStyle() -> some View {
+        self
+            .resizable()
+            .scaledToFit()
+            .frame(width: 70, height: 70)
+    }
 }

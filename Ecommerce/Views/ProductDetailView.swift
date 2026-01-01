@@ -8,10 +8,13 @@
 import SwiftUI
 
 struct ProductDetailView: View {
-    
+    @Environment(CartManager.self) var cartManager: CartManager
     let product: Product
     
     var body: some View {
+        
+        @Bindable var cartManager = cartManager
+        
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
                 Image(product.image)
@@ -26,7 +29,7 @@ struct ProductDetailView: View {
                         .font(.system(size: 15))
                     
                     Button {
-                        //MARK: - TODO -  Add to cart
+                        cartManager.addToCart(product: product)
                     } label: {
                         Text("Add to Cart")
                     }
@@ -37,10 +40,17 @@ struct ProductDetailView: View {
                 
                 Spacer()
             }
+             .alert("Added To Cart", isPresented: $cartManager.addToCartAlert) {
+                 Button("Ok") {}
+            } message: {
+                Text("You have added \(product.title) to your cart")
+            }
+
         }
     }
 }
 
 #Preview {
     ProductDetailView(product: ProductsClient.fetchProducts().first!)
+        .environment(CartManager())
 }

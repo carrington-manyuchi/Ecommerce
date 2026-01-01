@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    
+    @Environment(CartManager.self) var cartManager: CartManager
     @State var viewModel = HomeViewModel()
     
     fileprivate var NavigationBannerView: some View {
@@ -21,16 +21,20 @@ struct HomeView: View {
             Button {
                 //MARK: - TODO - Cart - Button
             } label: {
+            
                 ZStack {
                     Image(systemName: "cart.fill")
                         .foregroundStyle(.black)
-                    ZStack {
-                        Circle()
-                        Text("12")
-                            .foregroundStyle(.white)
-                            .font(.system(size: 14))
+                    if cartManager.displayTotalCartQuantity > 0 {
+                        ZStack {
+                            Circle()
+                            Text("\(cartManager.displayTotalCartQuantity)")
+                                .foregroundStyle(.white)
+                                .font(.system(size: 14))
+                        }
+                        .offset(CGSize(width: 10, height: -10))
                     }
-                    .offset(CGSize(width: 10, height: -10))
+                   
                 }
             }
         })
@@ -118,4 +122,5 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
+        .environment(CartManager())
 }
