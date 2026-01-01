@@ -9,6 +9,8 @@ import SwiftUI
 
 struct HomeView: View {
     
+    @State var viewModel = HomeViewModel()
+    
     fileprivate var NavigationBannerView: some View {
         HStack {
             Text("Ecommerce App")
@@ -37,76 +39,79 @@ struct HomeView: View {
     
     var body: some View {
         NavigationStack {
-            VStack {
-                NavigationBannerView
-                Image("banner")
-                    .bannerImageStyle()
-                
+            ScrollView {
                 VStack {
-                    HStack {
-                        Text("Featured")
-                            .font(.system(size: 15, weight: .semibold))
-                            .aligned(.leading)
-                        
-                        NavigationLink {
-                            ProductGridView()
-                        } label: {
-                            Text("View All")
-                                .font(.system(size: 15, weight: .semibold))
-                        }
-                    }
-                    .padding(.top)
+                    NavigationBannerView
+                    Image("banner")
+                        .bannerImageStyle()
                     
-                    ScrollView(.horizontal) {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Image("backpack")
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 150, height: 150)
-                                .clipShape(UnevenRoundedRectangle(
-                                        cornerRadii: .init(topLeading: 15,
-                                                           bottomLeading: 0,
-                                                           bottomTrailing: 0,
-                                                           topTrailing: 15)))
-                            Group {
-                                
-                                Text("Title")
+                    VStack {
+                        HStack {
+                            Text("Featured")
+                                .font(.system(size: 15, weight: .semibold))
+                                .aligned(.leading)
+                            
+                            NavigationLink {
+                                ProductGridView(filter: .isFeatured)
+                            } label: {
+                                Text("View All")
                                     .font(.system(size: 15, weight: .semibold))
-                                
-                                Text("R450.99")
-                                    .font(.system(size: 15))
-                                
-                                HStack {
-                                    Image(systemName: "star.fill")
-                                        .foregroundStyle(.yellow)
-                                        .font(.system(size: 14))
-                                    
-                                    Text("4.7")
-                                        .font(.system(size: 14))
+                            }
+                        }
+                        .padding(.horizontal)
+                        .padding(.top)
+                        
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack {
+                                ForEach(viewModel.fetchProducts(filter: .isFeatured)) { product in
+                                    ProductRowView(product: product)
                                 }
                             }
                             .padding(.horizontal, 5)
-                            Spacer()
                         }
-                        .frame(width: 150, height: 270)
-                        .overlay(alignment: .topTrailing, content: {
-                            Button {
-                                //MARK: - Favorites - likes
+                        
+                        HStack {
+                            Text("Highly Rated")
+                                .font(.system(size: 15, weight: .semibold))
+                                .aligned(.leading)
+                            
+                            NavigationLink {
+                                ProductGridView(filter: .all)
                             } label: {
-                                Image(systemName: "heart")
+                                Text("View All")
+                                    .font(.system(size: 15, weight: .semibold))
                             }
-                            .padding(8)
-
-                        })
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 15)
-                                .stroke(Color(uiColor: UIColor.lightGray).opacity(0.4), lineWidth: 1)
+                            
+                        }
+                        .padding(.horizontal)
+                        .padding(.top)
+                        
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack {
+                                ForEach(viewModel.fetchProducts(filter: .highlyRated)) { product in
+                                    ProductRowView(product: product)
+                                }
+                            }
+                            .padding(.horizontal, 5) 
                         }
                     }
+                    
+                    
+                    Button {
+                        viewModel.showAllProducts = true
+                    } label: {
+                        Text("See Full Catalogue")
+                           
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .padding()
+
+                    
                 }
-                .padding(.horizontal)
             }
-            Spacer()
+            .navigationDestination(isPresented: $viewModel.showAllProducts) {
+                ProductGridView(filter: .all)
+            }
         }
     }
 }

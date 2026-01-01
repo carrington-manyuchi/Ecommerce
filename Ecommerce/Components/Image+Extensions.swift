@@ -11,7 +11,9 @@ extension Image {
     func bannerImageStyle() -> some View {
         self
             .resizable()
-            .scaledToFit()
+            .scaledToFill()
             .frame(height: 250)
+            .frame(width: UIScreen.main.bounds.width, height: 250)
+            .clipped()
     }
 }
