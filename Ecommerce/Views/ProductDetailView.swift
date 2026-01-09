@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ProductDetailView: View {
+    @Environment(\.dismiss) var dismiss
     @Environment(CartManager.self) var cartManager: CartManager
     let product: Product
     
@@ -30,6 +31,7 @@ struct ProductDetailView: View {
                     
                     Button {
                         cartManager.addToCart(product: product)
+                        cartManager.addToCartAlert = true
                     } label: {
                         Text("Add to Cart")
                     }
@@ -41,7 +43,9 @@ struct ProductDetailView: View {
                 Spacer()
             }
              .alert("Added To Cart", isPresented: $cartManager.addToCartAlert) {
-                 Button("Ok") {}
+                 Button("Ok") {
+                     dismiss()
+                 }
             } message: {
                 Text("You have added \(product.title) to your cart")
             }

@@ -9,6 +9,8 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(CartManager.self) var cartManager: CartManager
+    @Environment(TabManager.self) var tabManager: TabManager
+    
     @State var viewModel = HomeViewModel()
     
     fileprivate var NavigationBannerView: some View {
@@ -20,6 +22,7 @@ struct HomeView: View {
         .overlay(alignment: .trailing, content: {
             Button {
                 //MARK: - TODO - Cart - Button
+                tabManager.selectedTab = 2
             } label: {
             
                 ZStack {
@@ -123,4 +126,5 @@ struct HomeView: View {
 #Preview {
     HomeView()
         .environment(CartManager())
+        .environment(TabManager())
 }
