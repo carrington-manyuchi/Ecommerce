@@ -8,14 +8,11 @@
 import SwiftUI
 
 struct ProductGridView: View {
-    
     @State var viewModel: ProductGridViewModel
     
     init(filter: ProductFilter) {
         self.viewModel = ProductGridViewModel(filter: filter)
     }
-    
-    
     
     var body: some View {
         
@@ -31,4 +28,5 @@ struct ProductGridView: View {
 
 #Preview {
     ProductGridView(filter: .all)
+        .environment(FavoritesManager())
 }

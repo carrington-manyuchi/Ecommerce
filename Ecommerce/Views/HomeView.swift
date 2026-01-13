@@ -127,4 +127,5 @@ struct HomeView: View {
     HomeView()
         .environment(CartManager())
         .environment(TabManager())
+        .environment(FavoritesManager())
 }
